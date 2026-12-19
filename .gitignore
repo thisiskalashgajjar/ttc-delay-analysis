@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (database password lives in .env; .env.example is the safe template)
+.env
+
+# Data: rebuilt by the scripts in src/, so it is not stored in Git.
+# The .gitkeep exceptions keep the empty folders visible on GitHub.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# OS / editor / Office noise
+.DS_Store
+.vscode/
+.idea/
+~$*
