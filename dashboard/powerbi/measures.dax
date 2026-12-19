@@ -1,0 +1,47 @@
+// DAX measures. Put them in an empty table named "Measures" (Modeling > New measure, one at a time).
+
+Total Incidents = COUNTROWS ( fact_delays )
+
+Delays = SUM ( fact_delays[has_delay] )
+
+Total Delay Minutes = SUM ( fact_delays[delay_min] )
+
+// Zero-minute incidents are left out, otherwise they drag the average toward zero
+Avg Delay = DIVIDE ( [Total Delay Minutes], [Delays] )
+
+// Use this, not the total, whenever 2026 (a partial year) is on the visual
+Delay Minutes per Day = DIVIDE ( [Total Delay Minutes], COUNTROWS ( dim_date ) )
+
+% Rush-Hour Delays =
+DIVIDE ( CALCULATE ( [Delays], fact_delays[is_rush_hour] = 1 ), [Delays] )
+
+// dim_date stops on the last day of data, so for 2026 this returns January to October 2025
+Delay Minutes Last Year =
+CALCULATE ( [Total Delay Minutes], DATEADD ( dim_date[date], -1, YEAR ) )
+
+// Select one year. Blank for 2018, which has no earlier year
+YoY % Change =
+IF (
+    HASONEVALUE ( dim_date[year] ) && NOT ISBLANK ( [Delay Minutes Last Year] ),
+    DIVIDE ( [Total Delay Minutes] - [Delay Minutes Last Year], [Delay Minutes Last Year] )
+)
+
+Top Cause =
+VAR Ranked = TOPN ( 1, VALUES ( dim_code[category] ), [Total Delay Minutes], DESC )
+RETURN CONCATENATEX ( Ranked, dim_code[category], ", " )
+
+Top Cause Share =
+DIVIDE (
+    MAXX ( VALUES ( dim_code[category] ), [Total Delay Minutes] ),
+    CALCULATE ( [Total Delay Minutes], ALL ( dim_code ) )
+)
+
+// Running total for the Pareto chart
+Cumulative Cause % =
+VAR ThisCause = [Total Delay Minutes]
+VAR AllCauses = ALLSELECTED ( dim_code[category] )
+RETURN
+DIVIDE (
+    SUMX ( FILTER ( AllCauses, [Total Delay Minutes] >= ThisCause ), [Total Delay Minutes] ),
+    CALCULATE ( [Total Delay Minutes], AllCauses )
+)

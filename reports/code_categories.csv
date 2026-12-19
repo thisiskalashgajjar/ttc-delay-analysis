@@ -1,0 +1,224 @@
+category,code,description,incidents,delay_minutes
+Fire & Smoke,MUPLB,FIRE/SMOKE PLAN B - SOURCE TTC (TRACK LEVEL),577,14793
+Fire & Smoke,MRPLB,Fire/Smoke Plan B,13,1207
+Fire & Smoke,MUPLA,FIRE/SMOKE PLAN A,35,928
+Fire & Smoke,MUFS,FIRE/SMOKE PLAN B - SOURCE EXTERNAL TO TTC,41,280
+Fire & Smoke,MRPLA,Fire/Smoke Plan A,5,183
+Fire & Smoke,MUPLC,FIRE SMOKE PLAN C,187,176
+Fire & Smoke,MRPLC,Fire/Smoke Plan C,2,4
+Fire & Smoke,MRFS,Fire/Smoke Plan B - Source External to TTC,2,3
+Injury & Illness,MUI,INJURED/ILL CUSTOMER ON TRAIN - TRANSPORTED,3197,27522
+Injury & Illness,MUIR,INJURED/ILL CUSTOMER ON TRAIN - MEDICAL AID REFUSED,5546,27439
+Injury & Illness,MUIS,INJURED/ILL CUSTOMER IN STATION - TRANSPORTED,18592,1820
+Injury & Illness,MUIRS,INJURED/ILL CUSTOMER IN STATION - MEDICAL AID REFUSED,8028,1102
+Injury & Illness,MRUI,Injured or ill Customer (On Train) - Transported,187,362
+Injury & Illness,MRUIR,Injured or ill Customer (On Train) - Medical Aid Refused,71,114
+Injury & Illness,PUMEL,ANY ESCL. OR ELEV. INCIDENT - TRANSPORTED OR MEDICAL AID DECLINED,5460,91
+Injury & Illness,PUMST,ANY STAIRWAY INCIDENT - TRANSPORTED OR MEDICAL AID DECLINED,1952,16
+Injury & Illness,PREL,Escalator/Elevator Incident,110,0
+Injury & Illness,PRST,Station Stairway Incident,16,0
+Other / Unclassified,MUO,MISCELLANEOUS OTHER,7962,11112
+Other / Unclassified,MUSC,SI SPEED CONTROL,8586,2531
+Other / Unclassified,MRO,Miscellaneous Other,986,940
+Other / Unclassified,MUFM,FORCE MAJEURE- - DELAY OVER 90 MIN. RE: WEATHER OR MAJOR EVENT,11,919
+Other / Unclassified,SUL,Not in lookup,1594,545
+Other / Unclassified,MUFL,Not in lookup,37,104
+Other / Unclassified,MUBIO,Not in lookup,25,84
+Other / Unclassified,STAE,Not in lookup,1,33
+Other / Unclassified,TFPD,Not in lookup,1,14
+Other / Unclassified,MUCP,CLOSURES - PLANNED,436,8
+Other / Unclassified,TUAV,Not in lookup,1,8
+Other / Unclassified,EUTAC,Not in lookup,1,5
+Other / Unclassified,MUGD,MISCELLANEOUS GENERAL SUBWAY LINE DELAYS,1227,5
+Other / Unclassified,SUPD,Not in lookup,1,4
+Other / Unclassified,MFO,Not in lookup,2,0
+Other / Unclassified,MTAFR,Not in lookup,1,0
+Other / Unclassified,MTO,Not in lookup,1,0
+Other / Unclassified,MTUI,Not in lookup,1,0
+Other / Unclassified,MUINF,Not in lookup,258,0
+Other / Unclassified,MUSE,Not in lookup,49,0
+Other / Unclassified,PUFA,Not in lookup,43,0
+Other / Unclassified,STDP,Not in lookup,1,0
+Other / Unclassified,STO,Not in lookup,1,0
+Other / Unclassified,TRNCA,Not in lookup,82,0
+Other / Unclassified,XXXXX,Not in lookup,16,0
+Passenger Alarms & Doors,MUPAA,PAA - NO TROUBLE FOUND,11985,18850
+Passenger Alarms & Doors,MUSAN,UNSANITARY VEHICLE,2509,10624
+Passenger Alarms & Doors,MUDD,DOOR PROBLEMS - DEBRIS RELATED,1657,7857
+Passenger Alarms & Doors,SUEAS,EAS ACTIVATED - NO TROUBLE FOUND,667,7571
+Passenger Alarms & Doors,MUD,DOOR PROBLEMS - PASSENGER RELATED,937,3640
+Passenger Alarms & Doors,SREAS,Emergency Alarm Station Activation,15,178
+Passenger Alarms & Doors,MRD,Door Problems - Passenger Related,31,164
+Passenger Alarms & Doors,MRPAA,Passenger Assistance Alarm Activated - No Trouble Found,162,112
+Passenger Alarms & Doors,MRSAN,Unsanitary Vehicle,16,90
+Passenger Alarms & Doors,MRDD,Door Problems - Debris Related,20,43
+Person at Track Level,SUUT,UNAUTHORIZED AT TRACK LEVEL,4071,33799
+Person at Track Level,MUPR1,PRIORITY ONE - TRAIN IN CONTACT WITH PERSON,301,24044
+Person at Track Level,SRUT,Unauthorized at Track Level,44,473
+Person at Track Level,MRPR1,Priority One - Train in Contact With Person,1,86
+Security & Disorder,SUDP,DISORDERLY PATRON,20078,55726
+Security & Disorder,SUO,SECURITY OTHER,11035,26175
+Security & Disorder,SUAP,ASSUALT / PATRON INVOLVED,3952,12320
+Security & Disorder,SUPOL,HELD BY POLICE - NON TTC RELATED,513,4447
+Security & Disorder,SUAE,ASSAULT / EMPLOYEE INVOLVED,1563,3258
+Security & Disorder,SUBT,BOMB THREAT,85,2849
+Security & Disorder,SUG,GRAFFITI / SCRATCHITI,1181,2454
+Security & Disorder,SUSP,SUSPICIOUS PACKAGE,73,1440
+Security & Disorder,SRO,Passenger Other,141,1075
+Security & Disorder,SUROB,ROBBERY,476,858
+Security & Disorder,SRDP,Disorderly Patron,166,855
+Security & Disorder,SUSA,ASSAULT / SEXUAL,447,726
+Security & Disorder,SRAP,Assault / Patron Involved,49,369
+Security & Disorder,SUCOL,COLLECTOR BOOTH HOLD-UP ALARM ACTIVATED,240,77
+Security & Disorder,SRBT,Bomb Threat,2,67
+Security & Disorder,SRAE,Assault / Employee Involved,16,51
+Security & Disorder,SRCOL,Collector Booth Alarm Activated,8,23
+Security & Disorder,SRSA,Sexual Assault,5,0
+Signals & Communications,PUOPO,OPTO (COMMUNICATIONS) TRAIN DOOR MONITORING,6709,19317
+Signals & Communications,MUATC,ATC PROJECT,3198,15504
+Signals & Communications,PUSSW,TRACK SWITCH FAILURE - S/E/C RELATED PROBLEM,396,6084
+Signals & Communications,PUSTS,SIGNALS - TRAIN STOPS,948,3141
+Signals & Communications,MRTO,Timeout,333,2187
+Signals & Communications,PUSI,SIGNAL OR RELATED COMPONENTS FAILURE,560,2166
+Signals & Communications,PUSRA,SUBWAY RADIO SYSTEM PROBLEMS,369,1915
+Signals & Communications,PRSL,Loop Related Failures,26,1836
+Signals & Communications,PUSTC,SIGNALS - TRACK CIRCUIT PROBLEMS,423,1752
+Signals & Communications,PUSAC,SIGNALS AXLE COUNTER BLOCK FAILURE,375,1646
+Signals & Communications,PUSO,SIGNALS - OTHER,322,1394
+Signals & Communications,PUCSC,SIGNAL CONTROL,190,1138
+Signals & Communications,PUSTP,TRACTION POWER OR RELATED COMPONENTS FAILURE,34,971
+Signals & Communications,PRSO,Signals Other,37,951
+Signals & Communications,PRS,VCC/RCIU/CCR,32,918
+Signals & Communications,PRSA,Axle Counter Related,40,840
+Signals & Communications,PUSCR,SUBWAY CAR RADIO FAULT,177,828
+Signals & Communications,PUSNT,SIGNAL PROBLEM - NO TROUBLE FOUND,408,738
+Signals & Communications,PUSZC,SIGNALS ZONE CONTROLLER FAILURE,19,562
+Signals & Communications,PUSWZ,WORK ZONE PROBLEMS - SIGNALS,100,559
+Signals & Communications,PRSP,Signals Power Supply Related,9,535
+Signals & Communications,PUCSS,CENTRAL OFFICE SIGNALLING SYSTEM (CSS),72,397
+Signals & Communications,PRO,Other,32,396
+Signals & Communications,PUATC,ATC SIGNALS OTHER,138,395
+Signals & Communications,PUTSC,SIGNALS-CONTROL PROBLEM-TRACK,109,380
+Signals & Communications,PUSCA,SCADA RELATED PROBLEMS,22,372
+Signals & Communications,PRSW,Switch Related,16,304
+Signals & Communications,PUTTC,TRACK CIRCUIT PROBLEMS RE:DEFECTIVE BOLTS/BONDING,97,272
+Signals & Communications,PUSIO,SMART IO FAILURE,19,81
+Signals & Communications,PRTST,Signals - Train Stops,6,44
+Signals & Communications,PUDCS,DATA COMMUNICATIONS SYSTEM FAILURE,7,40
+Signals & Communications,PUCBI,CENTRAL LOGIC CONTROLLER FAILURE,1,0
+Signals & Communications,PUSBE,BEACON FAILURE,2,0
+Signals & Communications,PUSEA,EMERGENCY ALARM STATIONS,1,0
+Signals & Communications,PUSLC,SIGNALS LINE CONTROLLER FAILURE,1,0
+Staff & Operations,TUO,TRANSPORTATION OTHER,2784,11600
+Staff & Operations,MUTO,MISCELLANEOUS TRANSPORTATION OTHER (EMPLOYEE NON-CHARGEABLE),2474,8355
+Staff & Operations,TUMVS,OPERATOR VIOLATED SIGNAL,2911,6867
+Staff & Operations,MUNOA,NO OPERATOR AVAILABLE - NON ESA RELATED,1840,6773
+Staff & Operations,TUNOA,NO OPERATOR AVAILABLE,1722,6454
+Staff & Operations,TUNIP,OPERATOR NOT IN POSTION,1472,5623
+Staff & Operations,TUCC,TRANSIT CONTROL RELATED - TOWER CONTROLLER ERROR,612,3513
+Staff & Operations,TUOS,OPERATOR OVERSHOT PLATFORM,965,2507
+Staff & Operations,TUS,UNABLE TO MAINTAIN SCHEDULE,468,2391
+Staff & Operations,TUATC,ATC OPERATOR RELATED,520,2061
+Staff & Operations,TUSUP,SUPERVISORY ERROR,330,1591
+Staff & Operations,TUSC,OPERATOR OVERSPEED,5938,1492
+Staff & Operations,MUCL,DIVISIONAL CLERK RELATED,313,1358
+Staff & Operations,TUDOE,DOORS OPEN IN ERROR,43,864
+Staff & Operations,MUTD,TRAINING DEPT. RELATED DELAYS,286,710
+Staff & Operations,TUKEY,TWO DRUM SWITCH KEYS IN TRAIN,171,680
+Staff & Operations,MUWR,WORK REFUSAL,218,667
+Staff & Operations,MUIE,INJURED EMPLOYEES,1239,571
+Staff & Operations,TRO,Transportation Department - Other,104,550
+Staff & Operations,TRNOA,No Operator Immediately Available,69,370
+Staff & Operations,MUESA,NO OPERATOR/CREW AVAILABLE - E.S.A. RELATED,87,320
+Staff & Operations,TUOPO,OPTO OPERATOR RELATED,63,265
+Staff & Operations,TUML,MAINLINE STORAGE,70,234
+Staff & Operations,TRNIP,Operator Not In Position,46,191
+Staff & Operations,TUSET,CONTROLS IMPROPERLY BLOWN DOWN,51,177
+Staff & Operations,TRTC,Transit Control Related Problems,19,120
+Staff & Operations,MRNOA,No Operator Immediately Available - Not E.S.A. Related,22,105
+Staff & Operations,MRCL,Divisional Clerk Related,14,68
+Staff & Operations,TRSET,Train Controls Improperly Shut Down,7,56
+Staff & Operations,MRIE,Injured Employee,23,50
+Staff & Operations,MRESA,No Operator Immediately Available,5,28
+Staff & Operations,TUNCA,NO COLLECTOR AVAILABLE,1446,13
+Staff & Operations,TUUR,UNAUTHORIZED TRAIN REVERSAL BY OPERATOR,3,13
+Staff & Operations,MRLD,Labour Dispute - Subway,2,0
+Staff & Operations,MUCSA,NO COLLECTOR AVAILABLE- E.S.A. RELATED,1,0
+Staff & Operations,MUNCA,NO COLLECTOR AVAILABLE - NON ESA RELATED,3736,0
+"Track, Power & Facilities",PUTWZ,WORK ZONES PROBLEMS - TRACK,936,9301
+"Track, Power & Facilities",PUTR,RAIL RELATED PROBLEM,422,4627
+"Track, Power & Facilities",PUTO,T&S Other,500,3697
+"Track, Power & Facilities",PUTDN,DEBRIS AT TRACK LEVEL - NON-CONTROLLABLE,267,2341
+"Track, Power & Facilities",PUTTP,TRACTION POWER RAIL RELATED PROBLEMS,29,1554
+"Track, Power & Facilities",PUEO,ELECTRICAL - OTHER,191,1466
+"Track, Power & Facilities",PUTSM,TRACK SWITCH FAILURE - T&S RELATED PROBLEM,98,1449
+"Track, Power & Facilities",PUMO,PLANT MAINTENANCE - OTHER,967,1009
+"Track, Power & Facilities",PUTS,STRUCTURE RELATED PROBLEM,31,1001
+"Track, Power & Facilities",PUTIJ,INSULATED JOINT RELATED PROBLEM,236,985
+"Track, Power & Facilities",PUTD,DEBRIS AT TRACK LEVEL - CONTROLLABLE,147,863
+"Track, Power & Facilities",PRW,Rail Defect/Fastenings/Power Rail,11,549
+"Track, Power & Facilities",MUEC,ENGINEEERING & CONSTRUCTION RELATED,8,432
+"Track, Power & Facilities",MUPF,EXTERNAL POWER FAILURE,78,429
+"Track, Power & Facilities",PUTOE,"T&S OPERATOR RELATED PROBLEM (VIOLATIONS, OVERSHOOTS, ETC.)",257,387
+"Track, Power & Facilities",PUEWZ,ELECTRICAL - WORK ZONE PROBLEMS,28,340
+"Track, Power & Facilities",PUTCD,T&S CONTRACTOR PROBLEMS,5,68
+"Track, Power & Facilities",PUEME,ELECTRICAL - MAINTENANCE ERROR,11,43
+"Track, Power & Facilities",MRSTM,Scheduled Track Maintenance,7,33
+"Track, Power & Facilities",PUTNT,T&S RELATED PROBLEM - NO TROUBLE FOUND,9,20
+"Track, Power & Facilities",MUODC,OVERHEAD DOOR CONTACTED,9,0
+Vehicle & Equipment,EUDO,DOOR PROBLEMS RE:FAULTY EQUIPMENT,1798,9131
+Vehicle & Equipment,EUNT,EQUIPMENT - NO TROUBLE FOUND,1046,4901
+Vehicle & Equipment,EUVE,WORK VEHICLE,239,3819
+Vehicle & Equipment,EUBK,BRAKES,920,3708
+Vehicle & Equipment,EUCD,RC&S CONSEQUENTIAL DELAY (SECOND DELAY SAME FAULT - NO INTERVENTION),408,2650
+Vehicle & Equipment,ERTC,Train Control - VOBC,277,2481
+Vehicle & Equipment,EUBO,BODY,421,1736
+Vehicle & Equipment,EUME,RC&S MAINTENANCE ERROR (HUMAN ERROR - NO EQUIP.FAULT),264,1708
+Vehicle & Equipment,ERDO,Door Problems - Faulty Equipment,378,1678
+Vehicle & Equipment,EUO,RC&S OTHER,305,1556
+Vehicle & Equipment,EUPI,T-1 PROPULSION SYSTEM,340,1547
+Vehicle & Equipment,EUSC,SPEED CONTROL EQUIPMENT,3220,1516
+Vehicle & Equipment,EUYRD,YARD/CARHOUSE RELATED PROBLEMS,275,1216
+Vehicle & Equipment,EUTL,TRAINLINE SYSTEM,100,938
+Vehicle & Equipment,EUTR,TRUCKS,130,907
+Vehicle & Equipment,EUATC,ATC RC&S EQUIPMENT,205,871
+Vehicle & Equipment,EUAC,AIR CONDITIONING,182,857
+Vehicle & Equipment,ERCO,Couplers,36,806
+Vehicle & Equipment,EUOE,"RC&S OPERATOR ERROR (SIGNAL VIOLATION, PLATFORM OVERSHOOT, ETC)",233,700
+Vehicle & Equipment,EUTRD,TORONTO ROCKET CAB DOORS,142,671
+Vehicle & Equipment,ERPR,Propulsion System,88,661
+Vehicle & Equipment,ERCD,Consequential Delay (2nd Delay Same Fault),92,648
+Vehicle & Equipment,EUCA,COMPRESSED AIR,90,476
+Vehicle & Equipment,EUVA,WARNING/ALARM SYSTEM/PASSENGER SECURITY SYSTEM,103,463
+Vehicle & Equipment,ERBO,Body,15,359
+Vehicle & Equipment,ERDB,Disc Brakes,38,338
+Vehicle & Equipment,ERNEA,No Equipment Available,65,335
+Vehicle & Equipment,EUNEA,NO EQUIPMENT AVAILABLE,70,288
+Vehicle & Equipment,EUCO,COUPLERS,43,274
+Vehicle & Equipment,EULV,LOW VOLTAGE,46,264
+Vehicle & Equipment,ERTL,Trainline System,14,226
+Vehicle & Equipment,EUECD,ECD/LINE MECHANIC RELATED,44,203
+Vehicle & Equipment,ERAC,Air Conditioning,29,194
+Vehicle & Equipment,ERTR,Trucks,38,189
+Vehicle & Equipment,ERNT,Equipment - No Trouble Found,26,178
+Vehicle & Equipment,EUAL,ALTERNATING CURRENT,43,172
+Vehicle & Equipment,EUOPO,OPTO (RC&S) NON-TRAIN DOOR MONITORING,43,168
+Vehicle & Equipment,ERWA,Warning Alarm Systems,25,154
+Vehicle & Equipment,ERLV,Low Voltage,17,141
+Vehicle & Equipment,ERTB,Track Brakes,9,134
+Vehicle & Equipment,EUTM,TRACTION MOTORS,30,134
+Vehicle & Equipment,ERO,RC&S Other,16,118
+Vehicle & Equipment,EUHV,HIGH VOLTAGE,12,108
+Vehicle & Equipment,ERME,RC&S Maintenance Error - (Human),12,88
+Vehicle & Equipment,EULT,LIGHTING SYSTEMS,22,79
+Vehicle & Equipment,ERRA,Radio,13,75
+Vehicle & Equipment,ERHV,High Voltage,4,27
+Vehicle & Equipment,ERLT,Lighting System,4,25
+Vehicle & Equipment,ERWS,Wind Shield,3,19
+Vehicle & Equipment,ERVE,Vehicle,2,10
+Weather,MUWEA,WEATHER REPORTS / RELATED PROBLEMS,557,6007
+Weather,PUTIS,ICE/SNOW RELATED PROBLEM,151,4459
+Weather,MRWEA,Weather Reports / Related Delays,279,1732
+Weather,PUSIS,SIGNALS TRACK WEATHER RELATED ISSUES,333,1381
+Weather,TUST,STORM TRAINS,163,12
+Weather,TRST,Storm Trains,66,0

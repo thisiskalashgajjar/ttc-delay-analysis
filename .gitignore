@@ -19,3 +19,6 @@ data/processed/*
 .vscode/
 .idea/
 ~$*
+
+# Private notes: resume bullets, interview answers
+career/

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Is the TTC Late? Toronto subway delays, 2018 to 2026</title>
+<meta name="description" content="Interactive map of 190,000 Toronto subway incidents. Pick a station, line, year or cause.">
+<style>
+:root{color-scheme:light;--page:#f4f4f2;--card:#fff;--ink:#191919;--muted:#5f5f5f;--rule:#e2e2df;--accent:#d4500f;--glow:#f47230;
+--h0:#f3f3f1;--h1:#fde0cf;--h2:#fbbd9b;--h3:#f69462;--h4:#e76624;--h5:#b8430b;--h6:#7d2c05;
+--l1:#e0ab00;--l2:#00853a;--l3:#0082c9;--l4:#a21a68;--board:#151515;--amber:#ffb52e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0e0e0e;--card:#191919;--ink:#efefef;--muted:#a3a3a3;--rule:#303030;--accent:#f47230;--glow:#f47230;
+--h0:#222;--h1:#45210f;--h2:#6f3010;--h3:#a3450f;--h4:#d65c1a;--h5:#f58b54;--h6:#ffc7a6;
+--l1:#f8c300;--l2:#1aa653;--l3:#2f9fe0;--l4:#d2539a;--board:#000}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--muted);margin:6px 0 0;max-width:75ch}.note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 14px}
+label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:7px 10px;min-height:38px}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.lines{display:flex;gap:6px}.lines button{display:flex;gap:7px;align-items:center}
+.dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}.dot.d1{color:#191919}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px;min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+#map{width:100%;height:auto;display:block;touch-action:manipulation}
+#map text{font-size:11px;fill:var(--muted)}#map .sel text{fill:var(--ink);font-weight:700}
+.st{cursor:pointer}.st .hit{fill:transparent}.glow{fill:var(--glow);fill-opacity:.42;stroke:var(--accent);stroke-width:1;transition:r .45s ease}
+.st .pin{fill:var(--card);stroke:var(--ink);stroke-width:1.6}.st:hover text{fill:var(--ink)}.glow.sel{fill-opacity:.9}.st.sel .pin{fill:var(--ink)}
+.maphead{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.sign{background:var(--board);color:#fff;border-radius:10px;padding:16px 18px;border-top:8px solid var(--glow)}
+.sign .name{font-size:25px;font-weight:700;line-height:1.1}.sign .ctx{color:#c4c4c4;font-size:13px;margin-top:5px}
+.side{display:grid;gap:14px;align-content:start}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.kpi{padding:10px 0;border-bottom:1px solid var(--rule)}.kpi:nth-last-child(-n+2){border:0}
+.kpi b{display:block;font-size:23px;line-height:1.15}.kpi span{font-size:13px;color:var(--muted);display:block}
+.tabs{display:flex;gap:6px;margin:22px 0 12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.wide{grid-column:1/-1}[hidden]{display:none!important}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}svg.chart text{font-size:12px;fill:var(--muted)}svg.chart text.v{fill:var(--ink)}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 112px;gap:10px;align-items:center;font-size:14px;border:0;background:none;padding:2px 4px;min-height:0;text-align:left;width:100%;border-radius:4px}
+button.bar[aria-pressed=true]{background:var(--h0);color:var(--ink)}
+.bar i{display:block;height:14px;background:var(--glow);border-radius:0 4px 4px 0;min-width:1px;transition:width .3s}
+.bar.dim i{opacity:.3}.bar em{font-style:normal;font-variant-numeric:tabular-nums}.bar small{color:var(--muted);font-size:12px}
+.board{background:var(--board);color:var(--amber);border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-x:auto}
+.board table{width:100%;border-collapse:collapse}.board td,.board th{padding:7px 10px 7px 0;text-align:left;white-space:nowrap;border-bottom:1px solid #333;font-weight:400}.board th{color:#b5b5b5;font-size:12px}.board .n{text-align:right;padding-right:32px}
+.heat{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:12px}.heat th{font-weight:400;color:var(--muted);padding:0}.heat th:first-child{width:38px;text-align:left}.heat td{height:26px;border-radius:3px;padding:0}.heat td:hover{outline:2px solid var(--ink)}
+.scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--muted);margin-top:10px}.scale i{width:26px;height:10px;border-radius:2px}
+table.data{width:100%;border-collapse:collapse;font-size:14px}table.data th,table.data td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}table.data th{color:var(--muted);font-weight:400;font-size:13px}table.data .n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:var(--muted)}.scroll{max-height:260px;overflow:auto}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:7px 10px;font-size:13px;z-index:9;max-width:250px;opacity:0}#tip b{display:block;font-size:15px}
+footer{color:var(--muted);font-size:13px;margin-top:26px;max-width:90ch}a{color:inherit}
+@media(max-width:980px){.hero,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.wrap{padding:16px 16px 40px}h1{font-size:25px}.mapbox{overflow-x:auto}#map{min-width:820px}.bar{grid-template-columns:116px minmax(0,1fr) 88px;font-size:13px}.lines .t{display:none}.heat{min-width:560px}.hs{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Why is the TTC late?</h1>
+  <p class="sub">190,864 Toronto subway incidents, January 2018 to October 2026. Lost time per day jumped around the start of 2022 and has stayed high. Choose a station on the map to see its story.</p>
+</header>
+
+<div class="filters">
+  <label>Year<select id="fYear"></select></label>
+  <label>Cause<select id="fCat"></select></label>
+  <label>Station<select id="fStation"></select></label>
+  <div class="lines" id="fLine" role="group" aria-label="Line"></div>
+  <button id="reset">Clear filters</button>
+</div>
+
+<main>
+<div class="hero">
+  <section class="card">
+    <div class="maphead"><div><h2>Where the time is lost</h2><p class="note">Bigger circle = more delay minutes per day. The map is a diagram, not to scale.</p></div>
+      <button id="play">Play 2018 to 2026</button></div>
+    <div class="mapbox"><svg id="map" viewBox="0 0 1030 585" role="img" aria-label="Subway map with a circle at each station sized by delay minutes per day. The Station menu gives the same choice by keyboard."></svg></div>
+  </section>
+  <div class="side">
+    <div class="sign" aria-live="polite"><div class="name" id="signName"></div><div class="ctx" id="signCtx"></div></div>
+    <section class="card"><div class="kpis" id="kpis"></div></section>
+  </div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="t0" aria-controls="p0" aria-selected="true">Overview</button>
+  <button role="tab" id="t1" aria-controls="p1" aria-selected="false">Where and when</button>
+  <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Why</button>
+</div>
+
+<div class="grid" id="p0" role="tabpanel" aria-labelledby="t0">
+  <section class="card wide"><h2>Is it getting worse?</h2><p class="note">Delay minutes per day, by month. The thick line is the 12-month average. A chosen year is shaded.</p><svg class="chart" id="trend" viewBox="0 0 1200 270"></svg><details><summary>Show as table</summary><div class="scroll" id="trendT"></div></details></section>
+  <section class="card wide"><h2>Worst days</h2><p class="note">Delays can overlap, so a day can add up to more minutes than a day contains.</p><div class="board" id="worst"></div></section>
+</div>
+<div class="grid" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+  <section class="card"><div class="maphead"><div><h2>Top 15 stations</h2><p class="note" id="rankNote"></p></div><button id="rankBy"></button></div><div class="bars" id="rank"></div></section>
+  <section class="card"><h2>Which hours are worst?</h2><p class="note">Delays per hour, for an average day of the week.</p><div class="hs" id="heat"></div></section>
+</div>
+<div class="grid" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+  <section class="card"><h2>Causes, ranked by lost time</h2><p class="note">Share of delay minutes, then the running total. Choose one to filter the page.</p><div class="bars" id="pareto"></div></section>
+  <section class="card"><h2>Weather</h2><p class="note">Average delay minutes per day. Three storm days raise the snow and cold averages a lot.</p><div class="bars" id="weather"></div></section>
+  <section class="card wide"><h2>The specific reasons</h2><p class="note">Top 10 TTC delay codes by lost time.</p><div class="scroll" style="max-height:none;overflow-x:auto" id="codes"></div></section>
+</div>
+</main>
+
+<footer>An independent portfolio project, not affiliated with the TTC. "Incident" means any logged event; "delay" means one that held up service for at least a minute. The data has no ridership, so it cannot show how many riders were affected. Data: City of Toronto Open Data (Open Government Licence – Toronto) and Environment and Climate Change Canada.</footer>
+</div>
+<div id="tip"></div>
+
+<script src="data.js"></script>
+<script>
+(async function(){
+"use strict";
+const M=window.TTC_META,$=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const bytes=Uint8Array.from(atob(window.TTC_ROWS),c=>c.charCodeAt(0));
+const buf=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+const N=M.rows,view=new DataView(buf),u8=new Uint8Array(buf);
+const day=new Uint16Array(N),dly=new Uint16Array(N),hr=new Uint8Array(N),stn=new Uint8Array(N),cod=new Uint8Array(N),lin=new Uint8Array(N);
+for(let i=0,o=0;i<N;i++,o+=8){day[i]=view.getUint16(o,true);dly[i]=view.getUint16(o+2,true);hr[i]=u8[o+4];stn[i]=u8[o+5];cod[i]=u8[o+6];lin[i]=u8[o+7]}
+
+// Calendar lookups (UTC avoids daylight-saving shifts)
+const D=M.weather.length,t0=Date.parse(M.start+"T00:00Z"),dYear=[],dMonth=[],dWd=[],Y0=2018,YN=9;
+for(let d=0;d<D;d++){const x=new Date(t0+d*864e5);dYear.push(x.getUTCFullYear()-Y0);dMonth.push((x.getUTCFullYear()-Y0)*12+x.getUTCMonth());dWd.push((x.getUTCDay()+6)%7)}
+const months=Math.max(...dMonth)+1,count=(a,n)=>{const r=new Array(n).fill(0);a.forEach(v=>r[v]++);return r};
+const yDays=count(dYear,YN),mDays=count(dMonth,months),lastMonth=(months-1)%12;
+const catOf=M.codes.map(c=>c[2]),NC=M.categories.length;
+const LN=["Line 1","Line 2","Line 3","Line 4"],LT=["Yonge-University","Bloor-Danforth","Scarborough, closed July 2023","Sheppard"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const S={year:-1,cat:-1,stn:-1,line:-1,rank:"min"};
+const f0=n=>Math.round(n).toLocaleString("en-CA"),f1=n=>n.toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1});
+const monthName=m=>MN[m%12]+" "+(Y0+Math.floor(m/12)),yearName=y=>(Y0+y)+(y===YN-1?" (to Oct)":"");
+
+// Small DOM helpers. Text always goes in as text, never as HTML.
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const k in attrs)k==="class"?e.className=attrs[k]:e.setAttribute(k,attrs[k]);e.append(...kids.map(k=>k instanceof Node?k:String(k)));return e}
+function sv(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+const tip=$("tip");
+function showTip(ev,value,label){tip.replaceChildren(el("b",{},value),label);tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(ev.clientX+14,innerWidth-w-8)+"px";tip.style.top=(ev.clientY-h-12<4?ev.clientY+18:ev.clientY-h-12)+"px"}
+const hideTip=()=>tip.style.opacity=0;
+function table(cls,heads,rows){const t=el("table",{class:cls}),n=i=>heads[i][1]?{class:"n"}:{};t.append(el("thead",{},el("tr",{},...heads.map((h,i)=>el("th",{...n(i),scope:"col"},h[0])))),el("tbody",{},...rows.map(r=>el("tr",{},...r.map((c,i)=>el("td",n(i),c))))));return t}
+
+// ---------- map geometry (a diagram in the spirit of a subway map) ----------
+const P={},idx={};M.stations.forEach((n,i)=>{if(n)idx[n]=i});
+const put=(names,fn,lab)=>names.forEach((n,i)=>{const[x,y]=fn(i);P[n]={x,y,lab}});
+const west2="Kipling|Islington|Royal York|Old Mill|Jane|Runnymede|High Park|Keele|Dundas West|Lansdowne|Dufferin|Ossington|Christie|Bathurst".split("|");
+const east2="Sherbourne|Castle Frank|Broadview|Chester|Pape|Donlands|Greenwood|Coxwell|Woodbine|Main Street|Victoria Park|Warden".split("|");
+const yongeN="Finch|North York Centre|Sheppard-Yonge|York Mills|Lawrence|Eglinton|Davisville|St Clair|Summerhill|Rosedale".split("|");
+const yongeS="Wellesley|College|TMU (Dundas)|Queen|King".split("|"),univS="Museum|Queen's Park|St Patrick|Osgoode|St Andrew".split("|");
+const spad="Dupont|St Clair West|Cedarvale (Eglinton West)|Glencairn|Lawrence West|Yorkdale|Wilson|Sheppard West|Downsview Park|Finch West|York University|Pioneer Village|Highway 407|Vaughan Metropolitan Centre".split("|");
+put(west2,i=>[30+27*i,370],"dl");put(east2,i=>[605+27*i,370],"dr");
+put(yongeN,i=>[520,40+33*i],"r");put(yongeS,i=>[520,402+28*i],"r");put(univS,i=>[450,402+28*i],"l");
+put(spad,i=>[Math.max(420-14*(i+1),280),344-24*i],"l");
+put(["Bayview","Bessarion","Leslie","Don Mills"],i=>[630+50*i,106],"ur");
+put(["Lawrence East","Ellesmere","Midland","Scarborough Centre","McCowan"],i=>[[929,310],[929,275],[929,240],[940,208],[965,183]][i],"l");
+Object.assign(P,{"Sheppard-Yonge":{x:520,y:106,lab:"l"},"Spadina":{x:420,y:370,lab:"u"},"St George":{x:450,y:370,lab:"u"},"Bay":{x:485,y:370,lab:"u"},"Bloor-Yonge":{x:520,y:370,lab:"by"},"Kennedy":{x:929,y:370,lab:"k"},"Union":{x:485,y:553,lab:"b"}});
+const path=ns=>"M"+ns.map(n=>P[n].x+" "+P[n].y).join("L");
+const map=$("map"),SHORT={"Vaughan Metropolitan Centre":"Vaughan Metro Ctr","Cedarvale (Eglinton West)":"Cedarvale","Scarborough Centre":"Scarborough Ctr"};
+const tracks=[["l3",["Kennedy","Lawrence East","Ellesmere","Midland","Scarborough Centre","McCowan"],2],["l4",["Sheppard-Yonge","Bayview","Bessarion","Leslie","Don Mills"],3],
+ ["l2",[...west2,"Spadina","St George","Bay","Bloor-Yonge",...east2,"Kennedy"],1],["l1",[...yongeN,"Bloor-Yonge",...yongeS,"Union",...[...univS].reverse(),"St George","Spadina",...spad],0]];
+const trackEl=[];
+for(const[c,ns,l]of tracks){const p=sv("path",{d:path(ns),fill:"none",stroke:`var(--${c})`,"stroke-width":7,"stroke-linejoin":"round","stroke-linecap":"round"});if(l===2)p.setAttribute("stroke-dasharray","2 11");map.append(p);trackEl[l]=p}
+[[0,520,14],[1,30,340],[2,978,150],[3,816,106]].forEach(([l,x,y])=>{map.append(sv("circle",{cx:x,cy:y,r:11,fill:`var(--l${l+1})`}));const t=sv("text",{x,y:y+4.5,"text-anchor":"middle"},l+1);t.style.cssText=`font-size:13px;font-weight:700;fill:${l?"#fff":"#191919"}`;map.append(t)});
+map.append(sv("text",{x:810,y:228},"Line 3 closed in 2023"));
+const glows=sv("g",{"pointer-events":"none"}),node={};map.append(glows);
+for(const n in P){const{x,y,lab}=P[n],i=idx[n],g=sv("g",{class:"st"}),name=SHORT[n]||n;
+ const glow=sv("circle",{class:"glow",cx:x,cy:y,r:0});glows.append(glow);g.append(sv("circle",{class:"pin",cx:x,cy:y,r:4}));
+ const L={dl:[x-3,y+20,"end",-45],dr:[x+3,y+20,"start",45],r:[x+19,y+4,"start",0],l:[x-19,y+4,"end",0],ur:[x+2,y-13,"start",-35],u:[x+3,y-18,"start",-60],by:[x+22,y-12,"start",0],k:[x+26,y-14,"start",0],b:[x,y+28,"middle",0]}[lab];
+ g.append(sv("text",{x:L[0],y:L[1],"text-anchor":L[2],transform:`rotate(${L[3]} ${L[0]} ${L[1]})`},name),sv("circle",{class:"hit",cx:x,cy:y,r:13}));
+ g.addEventListener("click",()=>{S.stn=S.stn===i?-1:i;draw()});
+ g.addEventListener("pointermove",e=>showTip(e,f1(last.stMin[i]/last.days)+" min per day",`${n}: ${f0(last.stInc[i])} incidents`));g.addEventListener("pointerleave",hideTip);
+ map.append(g);node[i]={g,glow}}
+
+// ---------- filters ----------
+const fill=(s,all,opts)=>s.append(el("option",{value:-1},all),...opts.map(([v,t])=>el("option",{value:v},t)));
+fill($("fYear"),"All years",yDays.map((_,y)=>[y,yearName(y)]));
+fill($("fCat"),"All causes",M.categories.map((c,i)=>[i,c]));
+fill($("fStation"),"All stations",Object.keys(idx).sort().map(n=>[idx[n],n]));
+for(const[id,k]of[["fYear","year"],["fCat","cat"],["fStation","stn"]])$(id).addEventListener("change",e=>{stop();S[k]=+e.target.value;draw()});
+LN.forEach((n,i)=>{const b=el("button",{"aria-pressed":"false",title:n+" "+LT[i],"aria-label":n+" "+LT[i]},el("span",{class:"dot d"+(i+1),style:`background:var(--l${i+1})`},i+1),el("span",{class:"t"},n));b.addEventListener("click",()=>{S.line=S.line===i?-1:i;draw()});$("fLine").append(b)});
+$("reset").addEventListener("click",()=>{stop();Object.assign(S,{year:-1,cat:-1,stn:-1,line:-1});draw()});
+$("rankBy").addEventListener("click",()=>{S.rank=S.rank==="min"?"inc":"min";draw()});
+const tabs=[0,1,2].map(i=>$("t"+i));
+function tab(i,focus){tabs.forEach((t,j)=>{t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$("p"+j).hidden=i!==j});if(focus)tabs[i].focus()}
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>tab(i));t.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)tab((i+d+3)%3,true)})});tab(0);
+let timer=0;
+function stop(){clearInterval(timer);timer=0;$("play").textContent="Play 2018 to 2026"}
+$("play").addEventListener("click",()=>{if(timer)return stop();S.year=0;draw();$("play").textContent="Stop";timer=setInterval(()=>{if(S.year>=YN-1)return stop();S.year++;draw()},1300)});
+
+// ---------- one pass over all rows; each chart ignores its own filter ----------
+let last;
+function compute(){
+ const Z=n=>new Float64Array(n),r={stMin:Z(256),stInc:Z(256),mMin:Z(months),cMin:Z(NC),cInc:Z(NC),codMin:Z(256),codDel:Z(256),heat:Z(168),dMin:Z(D),dCat:Z(D*NC),wMin:Z(7),inc:0,min:0,del:0,rush:0,ym:Z(YN)};
+ const{year,cat,stn:s,line}=S;
+ for(let i=0;i<N;i++){
+  if(line>=0&&lin[i]!==line)continue;
+  const d=day[i],v=dly[i],c=catOf[cod[i]],okY=year<0||dYear[d]===year,okC=cat<0||c===cat,okS=s<0||stn[i]===s;
+  if(okY&&okC){r.stMin[stn[i]]+=v;r.stInc[stn[i]]++}
+  if(okY&&okS){r.cMin[c]+=v;r.cInc[c]++}
+  if(!okC||!okS)continue;
+  r.mMin[dMonth[d]]+=v;if(dMonth[d]%12<=lastMonth)r.ym[dYear[d]]+=v;
+  if(!okY)continue;
+  r.inc++;r.min+=v;r.codMin[cod[i]]+=v;r.dMin[d]+=v;r.dCat[d*NC+c]+=v;r.wMin[M.weather[d]]+=v;
+  if(v>0){r.del++;r.codDel[cod[i]]++;r.heat[dWd[d]*24+hr[i]]++;if(dWd[d]<5&&((hr[i]>5&&hr[i]<9)||(hr[i]>14&&hr[i]<19)))r.rush++}
+ }
+ r.days=year<0?D:yDays[year];return r}
+
+function bars(box,items,onPick){const max=Math.max(...items.map(x=>x.v),1e-9);
+ box.replaceChildren(...items.map(x=>{const b=el(onPick?"button":"div",{class:"bar"+(x.dim?" dim":"")},el("span",{},x.name),el("span",{},el("i",{style:`width:${x.v/max*100}%`})),el("em",{},x.text," ",el("small",{},x.small||"")));
+ if(onPick){b.setAttribute("aria-pressed",!!x.on);b.addEventListener("click",()=>onPick(x.id))}
+ b.addEventListener("pointermove",e=>showTip(e,x.text,x.tip||x.name));b.addEventListener("pointerleave",hideTip);return b}))}
+
+function drawTrend(r){const s=$("trend"),W=1200,H=270,L=46,B=28,T=12,v=Array.from(r.mMin,(m,i)=>m/mDays[i]),roll=v.map((_,i)=>{if(i<11)return null;let a=0,b=0;for(let k=i-11;k<=i;k++){a+=r.mMin[k];b+=mDays[k]}return a/b});
+ const max=Math.max(...v,.01),pow=10**Math.floor(Math.log10(max/3)),step=[1,2,5,10].map(k=>k*pow).find(k=>max/k<=4.5),top=Math.ceil(max/step)*step;
+ const x=i=>L+(W-L-12)*i/(months-1),y=k=>T+(H-T-B)*(1-k/top);s.replaceChildren();
+ if(S.year>=0){const a=S.year*12,b=Math.min(a+11,months-1);s.append(sv("rect",{x:x(a),y:T,width:x(b)-x(a),height:H-T-B,fill:"var(--h1)",opacity:.7}))}
+ for(let k=0;k<=top+step/2;k+=step){s.append(sv("line",{x1:L,x2:W-12,y1:y(k),y2:y(k),stroke:"var(--rule)"}),sv("text",{x:L-8,y:y(k)+4,"text-anchor":"end"},+k.toPrecision(3)))}
+ for(let q=0;q<YN;q++)s.append(sv("text",{x:x(q*12),y:H-6},Y0+q));
+ const ln=a=>a.map((k,i)=>k==null?"":(i&&a[i-1]!=null?"L":"M")+x(i).toFixed(1)+" "+y(k).toFixed(1)).join("");
+ s.append(sv("path",{d:ln(v),fill:"none",stroke:"var(--muted)","stroke-width":1.2,opacity:.65}),sv("path",{d:ln(roll),fill:"none",stroke:"var(--accent)","stroke-width":3}));
+ const hair=sv("line",{y1:T,y2:H-B,stroke:"var(--ink)",opacity:0}),hit=sv("rect",{x:L,y:0,width:W-L,height:H,fill:"transparent"});s.append(hair,hit);
+ hit.addEventListener("pointermove",e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(months-1,Math.round(((e.clientX-b.left)/b.width*W-L)/(W-L-12)*(months-1))));hair.setAttribute("x1",x(i));hair.setAttribute("x2",x(i));hair.setAttribute("opacity",.5);showTip(e,f1(v[i])+" min per day",monthName(i)+(roll[i]==null?"":`, 12-month average ${f1(roll[i])}`))});
+ hit.addEventListener("pointerleave",()=>{hair.setAttribute("opacity",0);hideTip()});
+ $("trendT").replaceChildren(table("data",[["Month"],["Minutes per day",1],["12-month average",1]],v.map((k,i)=>[monthName(i),f1(k),roll[i]==null?"":f1(roll[i])])))}
+
+function draw(){
+ const r=last=compute();$("fYear").value=S.year;$("fCat").value=S.cat;$("fStation").value=S.stn;
+ [...$("fLine").children].forEach((b,i)=>b.setAttribute("aria-pressed",S.line===i));
+ // Map: fixed scale per cause/line choice would hide small values, so scale to the largest circle
+ // across ALL years. That keeps circle sizes comparable while the years play.
+ const key=S.cat+"|"+S.line;if(draw.key!==key){const t=new Float64Array(256*YN);for(let i=0;i<N;i++)if((S.line<0||lin[i]===S.line)&&(S.cat<0||catOf[cod[i]]===S.cat))t[stn[i]*YN+dYear[day[i]]]+=dly[i];let m=1e-9;for(const i in node)for(let q=0;q<YN;q++)m=Math.max(m,t[i*YN+q]/yDays[q]);draw.max=m;draw.key=key}
+ for(const i in node){node[i].glow.setAttribute("r",(30*Math.sqrt(r.stMin[i]/r.days/draw.max)).toFixed(1));for(const k of["g","glow"])node[i][k].classList.toggle("sel",+i===S.stn)}
+ trackEl.forEach((t,i)=>t.setAttribute("opacity",S.line<0||S.line===i?1:.2));
+ // Sign
+ $("signName").textContent=S.stn>=0?M.stations[S.stn]:S.line>=0?`${LN[S.line]} ${LT[S.line]}`:"The whole subway";
+ $("signCtx").textContent=[S.stn>=0&&S.line>=0?LN[S.line]:"",S.year<0?"2018 to October 2026":yearName(S.year),S.cat<0?"all causes":M.categories[S.cat]].filter(Boolean).join(", ");
+ // KPIs
+ let tc=0;r.cMin.forEach((v,i)=>{if(v>r.cMin[tc])tc=i});const cs=r.cMin.reduce((a,b)=>a+b,0),y=S.year<0?YN-1:S.year;
+ const same=y===YN-1,cur=same?r.ym[y]:sumYear(r,y),prev=y?(same?r.ym[y-1]:sumYear(r,y-1)):0,yoy=prev?(cur/prev-1)*100:null;
+ const K=[[f0(r.inc),"incidents"],[f0(r.min),"delay minutes"],[f1(r.min/r.days),"delay minutes per day"],[r.del?f1(r.min/r.del):"–","minutes per delay"],[r.del?f0(r.rush/r.del*100)+"%":"–","of delays in rush hour"],[yoy==null?"–":(yoy>0?"+":"")+f1(yoy)+"%",y?`${Y0+y} vs ${Y0+y-1}${same?", Jan to Oct":""}`:"no earlier year"],[cs?f0(r.cMin[tc]/cs*100)+"%":"–",cs?"from "+M.categories[tc]:"top cause"],[f0(r.del),"delays of 1+ minute"]];
+ $("kpis").replaceChildren(...K.map(([b,t])=>el("div",{class:"kpi"},el("b",{},b),el("span",{},t))));
+ drawTrend(r);
+ // Worst days
+ const wd=[...r.dMin.keys()].filter(d=>r.dMin[d]>0).sort((a,b)=>r.dMin[b]-r.dMin[a]).slice(0,6);
+ $("worst").replaceChildren(wd.length?table("",[["DATE"],["DELAY MINUTES",1],["MAIN CAUSE"],["WEATHER"]],wd.map(d=>{let c=0;for(let k=1;k<NC;k++)if(r.dCat[d*NC+k]>r.dCat[d*NC+c])c=k;const x=new Date(t0+d*864e5);return[`${WD[dWd[d]]} ${MN[x.getUTCMonth()]} ${x.getUTCDate()} ${x.getUTCFullYear()}`.toUpperCase(),f0(r.dMin[d]),M.categories[c].toUpperCase(),M.weatherTypes[M.weather[d]].toUpperCase()]})):"NO DELAYS MATCH THESE FILTERS");
+ // Stations
+ const m=S.rank==="min",src=m?r.stMin:r.stInc;$("rankBy").textContent=m?"Rank by incidents":"Rank by delay minutes";$("rankNote").textContent=(m?"By delay minutes":"By number of incidents")+". Choose one to filter the page.";
+ bars($("rank"),Object.values(idx).filter(i=>src[i]>0).sort((a,b)=>src[b]-src[a]).slice(0,15).map(i=>({id:i,name:M.stations[i],v:src[i],text:f0(src[i]),small:m?"min":"",on:S.stn===i,dim:S.stn>=0&&S.stn!==i,tip:`${M.stations[i]}: ${f0(r.stInc[i])} incidents, ${f0(r.stMin[i])} minutes`})),i=>{S.stn=S.stn===i?-1:i;draw()});
+ // Heatmap
+ const wn=new Array(7).fill(0);for(let d=0;d<D;d++)if(S.year<0||dYear[d]===S.year)wn[dWd[d]]++;
+ const hs=[...Array(21).keys()].map(i=>(i+5)%24),val=(w,h)=>r.heat[w*24+h]/wn[w],hm=Math.max(...WD.flatMap((_,w)=>hs.map(h=>val(w,h))),1e-9),t=el("table",{class:"heat"});
+ t.append(el("tr",{},el("th",{}),...hs.map(h=>el("th",{scope:"col"},h))),...WD.map((n,w)=>el("tr",{},el("th",{scope:"row"},n),...hs.map(h=>{const v=val(w,h),c=el("td",{style:`background:var(--h${v?Math.min(6,1+Math.floor(v/hm*6)):0})`,"aria-label":`${n} ${h}:00, ${v.toFixed(2)}`});c.addEventListener("pointermove",e=>showTip(e,v.toFixed(2)+" delays per hour",`${n}, ${h}:00 to ${h}:59`));c.addEventListener("pointerleave",hideTip);return c}))));
+ $("heat").replaceChildren(t,el("div",{class:"scale"},"0 ",...[1,2,3,4,5,6].map(k=>el("i",{style:`background:var(--h${k})`}))," "+hm.toFixed(2)));
+ // Causes
+ let run=0;bars($("pareto"),[...r.cMin.keys()].sort((a,b)=>r.cMin[b]-r.cMin[a]).map(c=>{run+=r.cMin[c];return{id:c,name:M.categories[c],v:r.cMin[c],text:(cs?f1(r.cMin[c]/cs*100):"0")+"%",small:(cs?f0(run/cs*100):0)+"% total",on:S.cat===c,dim:S.cat>=0&&S.cat!==c,tip:`${M.categories[c]}: ${f0(r.cMin[c])} minutes from ${f0(r.cInc[c])} incidents`}}),c=>{S.cat=S.cat===c?-1:c;draw()});
+ // Weather
+ const dn=new Array(7).fill(0);for(let d=0;d<D;d++)if(S.year<0||dYear[d]===S.year)dn[M.weather[d]]++;
+ bars($("weather"),[...Array(6).keys()].filter(w=>dn[w]).sort((a,b)=>r.wMin[b]/dn[b]-r.wMin[a]/dn[a]).map(w=>({name:M.weatherTypes[w],v:r.wMin[w]/dn[w],text:f1(r.wMin[w]/dn[w]),small:f0(dn[w])+" days"})));
+ $("codes").replaceChildren(table("data",[["Code"],["What it means"],["Category"],["Delays",1],["Delay minutes",1]],[...Array(M.codes.length).keys()].filter(c=>r.codMin[c]).sort((a,b)=>r.codMin[b]-r.codMin[a]).slice(0,10).map(c=>[M.codes[c][0],M.codes[c][1],M.categories[catOf[c]],f0(r.codDel[c]),f0(r.codMin[c])])));
+}
+function sumYear(r,y){let a=0;for(let m=y*12;m<Math.min(y*12+12,months);m++)a+=r.mMin[m];return a}
+draw();window.__ready=true;
+})().catch(e=>{document.querySelector("main").textContent="The dashboard could not load its data: "+e.message});
+</script>
+</body>
+</html>

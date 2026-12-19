@@ -1,0 +1,12 @@
+{
+  "name": "Why Is the TTC Late",
+  "dataColors": ["#d4500f", "#257de0", "#00853a", "#a21a68", "#e0ab00", "#6a4ce2", "#666666", "#0082c9"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#d4500f",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#5f5f5f" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#191919" }
+  }
+}
