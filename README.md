@@ -5,10 +5,11 @@
 Lost time on the subway is about 55% higher than in 2019. It jumped around the start of 2022 and has
 stayed high. This project finds where, when and why, using Python, MySQL and an interactive dashboard.
 
-![Dashboard: a subway map with a circle at each station sized by lost time](images/dashboard_overview.jpg)
+**[Open the live dashboard](https://thisiskalashgajjar.github.io/ttc-delay-analysis/dashboard/)**
 
-**Try it:** download the repo and open `dashboard/index.html`. Choose a station on the map, or press
-play to watch 2018 to 2026. No installation needed.
+[![Dashboard: a subway map with a circle at each station sized by lost time](images/dashboard_overview.jpg)](https://thisiskalashgajjar.github.io/ttc-delay-analysis/dashboard/)
+
+Choose a station on the map to filter everything, or press play to watch 2018 to 2026.
 
 ## The question
 
